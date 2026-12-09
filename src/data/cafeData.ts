@@ -1,0 +1,488 @@
+import {
+  BrewMethodSpec,
+  CafeGathering,
+  CoffeeEstate,
+  JournalArticle,
+  MenuItem,
+} from '../types';
+
+export const BRAND_ASSETS = {
+  heroEspresso: '/src/assets/images/hero_espresso_pour_1796786775067.jpg',
+  heroGrindingMilk: '/src/assets/images/hero_coffee_grinding_1796786775950.jpg',
+  craftBakes: '/src/assets/images/craft_bakes_spread_1796786775856.jpg',
+  indianEstate: '/src/assets/images/indian_coffee_estate_1796786775846.jpg',
+  cafeSanctuary: '/src/assets/images/cafe_interior_sanctuary_1796786776829.jpg',
+  pouroverRitual: '/src/assets/images/pourover_brewing_ritual_1796786777117.jpg',
+} as const;
+
+export const HERO_REEL_FRAMES = [
+  {
+    id: 'grinding-milk',
+    chapter: '01',
+    label: 'Beans, Grinding & Microfoam',
+    caption: 'Freshly milled single-estate Arabica paired with textured milk poured to order.',
+    image: BRAND_ASSETS.heroGrindingMilk,
+    alt: 'Freshly roasted Arabica coffee beans and steamed milk poured into a terracotta stoneware cup',
+  },
+  {
+    id: 'espresso-extraction',
+    chapter: '02',
+    label: 'Slow Espresso Extraction',
+    caption: 'Nine bars of pressure coaxing syrupy tiger-striped crema from Indian shade-grown lots.',
+    image: BRAND_ASSETS.heroEspresso,
+    alt: 'Golden crema espresso extracting slowly from a brass naked portafilter into an earthy ceramic cup',
+  },
+  {
+    id: 'pourover-pour',
+    chapter: '03',
+    label: 'Hand-Poured Filter Craft',
+    caption: 'Steady spirals over blooming grounds, brewed slowly for clarity and quiet mornings.',
+    image: BRAND_ASSETS.pouroverRitual,
+    alt: 'Barista pouring hot water from a gooseneck kettle into a ceramic V60 dripper',
+  },
+] as const;
+
+export const MENU_ITEMS: MenuItem[] = [
+  {
+    id: 'esp-cortado',
+    name: 'Roast Theory Cortado',
+    category: 'Espresso Bar',
+    price: 240,
+    originOrBase: 'Chikmagalur SLN 9 · Double Ristretto',
+    description:
+      'Equal parts velvety double ristretto and gently steamed microfoam served in hand-thrown stoneware.',
+    tastingNotes: ['Roasted Almond', 'Dark Cocoa', 'Brown Butter'],
+    pairingSuggestion: 'Cardamom Kouign-Amann',
+    dietary: 'Vegan Option',
+    featured: true,
+  },
+  {
+    id: 'esp-flat-white',
+    name: 'Velvet Flat White',
+    category: 'Espresso Bar',
+    price: 260,
+    originOrBase: 'Ratnagiri Estate · Double Shot',
+    description:
+      'Silky micro-textured milk poured over a balanced, caramel-forward Indian Arabica espresso.',
+    tastingNotes: ['Toasted Hazelnut', 'Milk Chocolate', 'Molasses'],
+    pairingSuggestion: 'Burnt Basque Cheesecake',
+    dietary: 'Vegan Option',
+  },
+  {
+    id: 'esp-long-black',
+    name: 'Estate Long Black',
+    category: 'Espresso Bar',
+    price: 210,
+    originOrBase: 'Balmaadi Washed · Double Espresso',
+    description:
+      'Clean hot water crowned with an aromatic double espresso to preserve intact golden crema.',
+    tastingNotes: ['Bergamot', 'Cacao Nib', 'Sweet Mandarin'],
+    pairingSuggestion: 'Sea Salt Sourdough Croissant',
+    dietary: 'Gluten-Friendly',
+  },
+  {
+    id: 'brew-v60',
+    name: 'Hand-Poured V60 Filter',
+    category: 'Manual Brews',
+    price: 290,
+    originOrBase: 'Single-Estate Rotation · 250ml',
+    description:
+      'Brewed to order in small spirals to highlight delicate floral aromatics and crisp orchard acidity.',
+    tastingNotes: ['Jasmine', 'White Peach', 'Raw Cane'],
+    pairingSuggestion: 'Pistachio & Orange Blossom Financier',
+    dietary: 'Gluten-Friendly',
+    featured: true,
+  },
+  {
+    id: 'brew-aeropress',
+    name: 'Clean-Cup AeroPress',
+    category: 'Manual Brews',
+    price: 270,
+    originOrBase: 'Araku Valley Honey · 220ml',
+    description:
+      'Full-bodied yet remarkably bright filter coffee with syrupy texture and lingering stone-fruit sweetness.',
+    tastingNotes: ['Ripe Plum', 'Tamarind Candy', 'Clove'],
+    pairingSuggestion: 'Jaggery & Pecan Brioche Knot',
+    dietary: 'Gluten-Friendly',
+  },
+  {
+    id: 'brew-kalita',
+    name: 'Flat-Bed Kalita Wave',
+    category: 'Manual Brews',
+    price: 290,
+    originOrBase: 'Chikmagalur Naturals · 250ml',
+    description:
+      'Even extraction emphasizing round sweetness and lush tropical fruit aromatics.',
+    tastingNotes: ['Fig Jam', 'Spiced Cocoa', 'Sweet Cherry'],
+    pairingSuggestion: 'Cardamom Kouign-Amann',
+    dietary: 'Gluten-Friendly',
+  },
+  {
+    id: 'sig-jaggery-latte',
+    name: 'Palm Jaggery & Nutmeg Latte',
+    category: 'Signature Drinks',
+    price: 310,
+    originOrBase: 'Single-Origin Espresso · Malabar Spice',
+    description:
+      'House-reduced coastal palm jaggery syrup, freshly grated nutmeg, and double espresso with oat or dairy milk.',
+    tastingNotes: ['Warm Caramel', 'Nutmeg', 'Toasted Coconut'],
+    pairingSuggestion: 'Sourdough Cinnamon Morning Bun',
+    dietary: 'Vegan Option',
+    featured: true,
+  },
+  {
+    id: 'sig-kokum-tonic',
+    name: 'Kokum & Espresso Tonic',
+    category: 'Signature Drinks',
+    price: 320,
+    originOrBase: 'Chikmagalur Light Roast · Artisanal Tonic',
+    description:
+      'Chilled double espresso layered gently over botanical tonic and house-steeped Konkan kokum reduction.',
+    tastingNotes: ['Tart Berry', 'Cinchona', 'Bright Citrus'],
+    pairingSuggestion: 'Savory Rosemary Focaccia',
+    dietary: 'Gluten-Friendly',
+  },
+  {
+    id: 'sig-filter-kapi',
+    name: 'Slow Brass Filter Kapi',
+    category: 'Signature Drinks',
+    price: 230,
+    originOrBase: '85% Arabica · 15% Estate Robusta',
+    description:
+      'A refined homage to South Indian mornings: slow-dripped decoction frothed in traditional brass davara.',
+    tastingNotes: ['Roasted Chicory Hint', 'Jaggery', 'Silky Cream'],
+    pairingSuggestion: 'Black Pepper & Gruyère Croissant',
+    dietary: 'House Classic',
+  },
+  {
+    id: 'bake-cardamom',
+    name: 'Cardamom Kouign-Amann',
+    category: 'Craft Bakes',
+    price: 260,
+    originOrBase: '72-Hour Cultured Butter Lamination',
+    description:
+      'Caramelized flaky Breton pastry scented with freshly crushed Idukki green cardamom and raw demerara.',
+    tastingNotes: ['Caramelized Crust', 'Green Cardamom', 'Cultured Butter'],
+    pairingSuggestion: 'Roast Theory Cortado',
+    dietary: 'House Classic',
+    featured: true,
+  },
+  {
+    id: 'bake-basque',
+    name: 'Burnt Basque Cheesecake',
+    category: 'Craft Bakes',
+    price: 340,
+    originOrBase: 'Vanilla Bean · High-Heat Char',
+    description:
+      'Custardy molten center beneath a deeply toasted, bittersweet caramelized top, baked fresh every morning.',
+    tastingNotes: ['Toasted Vanilla', 'Rich Cream', 'Caramel'],
+    pairingSuggestion: 'Estate Long Black',
+    dietary: 'Gluten-Friendly',
+    featured: true,
+  },
+  {
+    id: 'bake-brioche',
+    name: 'Jaggery & Espresso Brioche Knot',
+    category: 'Craft Bakes',
+    price: 240,
+    originOrBase: 'Stone-Milled Khapli Wheat · Slow Ferment',
+    description:
+      'Feather-light heritage wheat brioche braided with espresso-infused butter and organic sugarcane jaggery.',
+    tastingNotes: ['Toasted Grain', 'Brown Sugar', 'Roasted Coffee'],
+    pairingSuggestion: 'Hand-Poured V60 Filter',
+    dietary: 'House Classic',
+  },
+  {
+    id: 'plate-tartine',
+    name: 'Whipped Ricotta & Fig Sourdough Tartine',
+    category: 'All-Day Plates',
+    price: 420,
+    originOrBase: '36-Hour Country Sourdough · Wildflower Honey',
+    description:
+      'Thick blistered country sourdough topped with house-whipped ricotta, roasted figs, pistachios, and thyme.',
+    tastingNotes: ['Tangy Crumb', 'Floral Honey', 'Toasted Nut'],
+    pairingSuggestion: 'Kokum & Espresso Tonic',
+    dietary: 'House Classic',
+  },
+  {
+    id: 'plate-avocado',
+    name: 'Charred Chili & Herb Avocado Toast',
+    category: 'All-Day Plates',
+    price: 440,
+    originOrBase: 'Multigrain Levain · Cold-Pressed Sesame',
+    description:
+      'Smashed Nilgiri avocado, crispy curry leaf chili oil, toasted pumpkin seeds, and pickled shallots on warm levain.',
+    tastingNotes: ['Crisp Curry Leaf', 'Bright Lime', 'Nutty Levain'],
+    pairingSuggestion: 'Clean-Cup AeroPress',
+    dietary: 'Vegan Option',
+  },
+];
+
+export const COFFEE_ESTATES: CoffeeEstate[] = [
+  {
+    id: 'ratnagiri',
+    name: 'Ratnagiri Estate · Lot 42',
+    region: 'Baba Budangiri, Chikmagalur',
+    state: 'Karnataka',
+    elevation: '1,350 – 1,450 MASL',
+    varietal: 'SLN 9 & Cauvery',
+    process: '48-Hr Carbonic Honey',
+    roastLevel: 'Light-Medium Omni',
+    tastingNotes: ['Ripe Alphonso Mango', 'Cacao Nib', 'Wildflower Honey'],
+    story:
+      'Grown beneath a dense silver oak and wild fig canopy on steep Western Ghats slopes, Lot 42 is selectively hand-picked at peak Brix sweetness and slow-dried on raised African beds for 18 days.',
+    profile: { sweetness: 92, acidity: 78, body: 80, aroma: 90 },
+    price250g: 680,
+  },
+  {
+    id: 'balmaadi',
+    name: 'Balmaadi Wild Forest',
+    region: 'Kotagiri, Nilgiris',
+    state: 'Tamil Nadu',
+    elevation: '1,520 MASL',
+    varietal: 'Old-Growth Kent Arabica',
+    process: 'Washed & Sun-Dried',
+    roastLevel: 'Light Filter Roast',
+    tastingNotes: ['Sweet Mandarin', 'Jasmine Blossom', 'Roasted Almond'],
+    story:
+      'Cultivated using biodynamic composts amid wild pepper vines and native forest biodiversity in the Nilgiris. Zero synthetic inputs yield an extraordinarily transparent, tea-like filter cup.',
+    profile: { sweetness: 84, acidity: 90, body: 68, aroma: 94 },
+    price250g: 740,
+  },
+  {
+    id: 'araku',
+    name: 'Araku Valley Micro-Lot',
+    region: 'Padmapuram, Eastern Ghats',
+    state: 'Andhra Pradesh',
+    elevation: '1,150 MASL',
+    varietal: 'Selection 795',
+    process: 'Natural Dried on Clay',
+    roastLevel: 'Medium Espresso & Moka',
+    tastingNotes: ['Dark Cherry', 'Spiced Jaggery', 'Velvet Chocolate'],
+    story:
+      'Partnering directly with smallholder tribal growers across misty Eastern Ghats terraces, this natural-process harvest builds rich body and comforting chocolate warmth suited for espresso and moka pots.',
+    profile: { sweetness: 88, acidity: 64, body: 92, aroma: 85 },
+    price250g: 640,
+  },
+];
+
+export const BREW_METHODS: BrewMethodSpec[] = [
+  {
+    id: 'v60',
+    name: 'V60 Pour-Over',
+    ratio: 16,
+    defaultDose: 18,
+    grind: 'Medium-Fine (sea salt)',
+    tempC: 93,
+    totalTime: '2:45 – 3:05',
+    bloomSeconds: 40,
+    summary: 'Highlights delicate florals, crisp fruit clarity, and clean finish.',
+    steps: [
+      'Rinse paper filter with hot water and discard water to warm your server.',
+      'Add freshly ground coffee, level the bed gently, and tare your scale.',
+      'Bloom with 3× coffee weight in water for 40 seconds, swirling gently to wet all grounds.',
+      'Pour remaining water in two slow concentric spirals up to 1:45, keeping water level steady.',
+      'Give one gentle final swirl as drawdown finishes around 2:55.',
+    ],
+  },
+  {
+    id: 'aeropress',
+    name: 'AeroPress',
+    ratio: 14,
+    defaultDose: 16,
+    grind: 'Medium-Fine',
+    tempC: 91,
+    totalTime: '2:10',
+    bloomSeconds: 30,
+    summary: 'Balanced sweetness, rounded mouthfeel, and forgiving daily consistency.',
+    steps: [
+      'Place paper filter in cap, rinse briefly, and stand chamber upright on a sturdy mug.',
+      'Add coffee grounds and pour half the water evenly over 15 seconds; stir 3 times.',
+      'Top up with remaining water, insert plunger slightly to seal vacuum, and steep until 1:35.',
+      'Press slowly and evenly for 35 seconds, stopping at the gentle hiss.',
+    ],
+  },
+  {
+    id: 'mokapot',
+    name: 'Stovetop Moka Pot',
+    ratio: 9,
+    defaultDose: 20,
+    grind: 'Fine-Medium (finer than drip)',
+    tempC: 95,
+    totalTime: '4:00',
+    bloomSeconds: 0,
+    summary: 'Syrupy, concentrated body ideal for morning milk drinks or bold black cups.',
+    steps: [
+      'Fill lower chamber with pre-heated hot water just below the safety valve.',
+      'Fill funnel basket level with coffee—do not tamp or compress.',
+      'Screw top chamber tightly using a cloth and place on low-medium flame with lid open.',
+      'As rich honey-colored coffee begins to flow, lower heat; remove from flame before sputtering.',
+    ],
+  },
+  {
+    id: 'frenchpress',
+    name: 'French Press',
+    ratio: 15,
+    defaultDose: 24,
+    grind: 'Coarse (breadcrumbs)',
+    tempC: 94,
+    totalTime: '4:30',
+    bloomSeconds: 30,
+    summary: 'Lush, full-bodied warmth that preserves natural coffee oils.',
+    steps: [
+      'Warm glass carafe, add coarse coffee grounds, and pour all hot water briskly to saturate.',
+      'Steep uncovered for 4 minutes so a rich aromatic crust forms on top.',
+      'Break crust gently with two spoons and skim off floating foam for a cleaner cup.',
+      'Wait 30 seconds, insert plunger just to the surface (avoid pressing down to bottom), and pour.',
+    ],
+  },
+  {
+    id: 'southindian',
+    name: 'South Indian Brass Filter',
+    ratio: 6,
+    defaultDose: 30,
+    grind: 'Fine (espresso-adjacent)',
+    tempC: 96,
+    totalTime: '12:00 drip',
+    bloomSeconds: 0,
+    summary: 'Thick, fragrant decoction designed to marry with hot boiled milk and cane sugar.',
+    steps: [
+      'Spoon coffee evenly into upper chamber and press gently—never hard—with the umbrella plunger.',
+      'Pour hot off-boil water over the plunger until full and cover immediately with the lid.',
+      'Allow gravity to slowly drip rich decoction over 10–12 minutes without disturbing.',
+      'Combine 1 part warm decoction with 2–3 parts hot frothy milk and pour between davara and tumbler.',
+    ],
+  },
+];
+
+export const CAFE_GATHERINGS: CafeGathering[] = [
+  {
+    id: 'sat-cupping',
+    title: 'Saturday Morning Origin Cupping',
+    dayTime: 'Every Saturday · 10:00 AM – 11:30 AM',
+    cadence: 'Weekly Table',
+    seatsTotal: 10,
+    seatsLeft: 4,
+    host: 'Rohan Kulkarni, Head Roaster',
+    description:
+      'Taste four freshly roasted Indian micro-lots side-by-side—learning how elevation, shade trees, and fermentation shape sweetness in your cup.',
+  },
+  {
+    id: 'sourdough-ferment',
+    title: 'Monsoon Sourdough & Cultured Butter',
+    dayTime: 'First Sunday · 4:00 PM – 6:00 PM',
+    cadence: 'Monthly Bakehouse Session',
+    seatsTotal: 8,
+    seatsLeft: 3,
+    host: 'Meera Nair, Head Baker',
+    description:
+      'An unhurried hands-on workshop exploring stone-milled Indian wheats, wild starter hydration, and pairing warm loaves with filter brews.',
+  },
+  {
+    id: 'vinyl-slow',
+    title: 'Vinyl & Slow Pour-Over Evening',
+    dayTime: 'Every Friday · 6:30 PM – 9:00 PM',
+    cadence: 'Evening Listening',
+    seatsTotal: 16,
+    seatsLeft: 6,
+    host: 'ROAST THEORY Listening Room',
+    description:
+      'Put phones away for two hours. Warm analog jazz and Indian classical records paired with decaf botanical infusions and late-evening bakes.',
+  },
+];
+
+export const JOURNAL_ARTICLES: JournalArticle[] = [
+  {
+    id: 'soil-and-shade',
+    title: 'Why Indian Coffee Grows Beneath a Canopy of Ancient Shade',
+    category: 'Origin & Farms',
+    date: 'November 2026',
+    readTime: '6 min read',
+    author: 'Rohan Kulkarni',
+    imageUrl: BRAND_ASSETS.indianEstate,
+    imageAlt: 'Misty morning sunbeams over shade-grown Chikmagalur coffee estates',
+    excerpt:
+      'Unlike sun-baked monocultures elsewhere, India’s finest Arabica ripens slowly beneath silver oaks, wild figs, and cardamom vines.',
+    pullQuote:
+      'Shade slows the ripening of a coffee cherry by weeks—giving the seed time to store complex sugars before harvest.',
+    paragraphs: [
+      'Walk through a coffee estate in Chikmagalur or the Nilgiris at six in the morning and you do not immediately feel like you are on a farm. You are standing inside a layered forest. Overhead, towering silver oaks filter the harsh tropical sun; mid-canopy jackfruit and pepper vines twist toward light; and underfoot, crimson coffee cherries glisten in damp mist.',
+      'This two-tier shade ecology is one of India’s greatest agricultural treasures. By keeping daytime temperatures several degrees cooler, shade trees extend cherry maturation. Slower ripening concentrates natural sucrose and organic acids inside the bean, translating directly into caramel depth and refined clarity in your morning cup.',
+      'At ROAST THEORY, every single-estate lot we roast begins with growers who treat biodiversity not as a marketing buzzword, but as essential terroir—protecting soil microbes, monsoon watersheds, and hornbill corridors alongside every harvest.',
+    ],
+  },
+  {
+    id: 'art-of-slow-pour',
+    title: 'Five Minutes With a Gooseneck Kettle: Notes on Unhurried Brewing',
+    category: 'Brew Craft',
+    date: 'October 2026',
+    readTime: '5 min read',
+    author: 'Ananya Deshmukh',
+    imageUrl: BRAND_ASSETS.pouroverRitual,
+    imageAlt: 'Barista pouring water gently over blooming coffee grounds in a V60 dripper',
+    excerpt:
+      'What happens when we treat the morning filter coffee not as a caffeine transaction, but as five quiet minutes before the day begins.',
+    pullQuote:
+      'When coffee blooms for forty seconds, the rush of yesterday settles down with the grounds.',
+    paragraphs: [
+      'Most of us meet our first cup of coffee while already reading messages. A pour-over dripper asks for the opposite: thirty seconds to weigh beans, twenty seconds to grind, and three deliberate minutes watching hot water coax aroma from freshly roasted Arabica.',
+      'From a technical standpoint, gentle spiral pours prevent channeling and ensure even extraction across the coffee bed. From a human standpoint, watching steam rise in morning window light creates a small boundary between waking up and rushing out.',
+      'You do not need laboratory perfection at home—just good whole beans, filtered water at 93°C, and enough curiosity to taste how a slightly finer grind opens up sweetness.',
+    ],
+  },
+  {
+    id: 'khapli-and-cardamom',
+    title: 'Stone-Milled Khapli Wheat & Green Cardamom in the Bakehouse',
+    category: 'Bakehouse',
+    date: 'October 2026',
+    readTime: '4 min read',
+    author: 'Meera Nair',
+    imageUrl: BRAND_ASSETS.craftBakes,
+    imageAlt: 'Cardamom morning buns, Basque cheesecake, and sourdough loaves on a warm wooden board',
+    excerpt:
+      'How our pastry kitchen pairs classic French lamination techniques with heirloom Indian grains, palm jaggery, and Idukki spice.',
+    pullQuote:
+      'A great café bake shouldn’t compete with espresso—it should finish the sentence the coffee started.',
+    paragraphs: [
+      'When we designed the pastry program at ROAST THEORY, we asked what a truly Indian craft bakery tastes like without relying on novelty. The answer was waiting in pantry staples: stone-milled khapli (emmer) wheat, coastal palm jaggery, freshly pounded green cardamom pods, and cultured grass-fed butter.',
+      'Blending 25% heritage khapli flour into our 36-hour sourdough and brioche doughs introduces a warm, toasted-hazelnut aroma that mirrors the roasted notes of Chikmagalur espresso. Meanwhile, laminating butter dough with toasted cardamom sugar turns a French kouign-amann into something unmistakably rooted here.',
+      'Every tray leaves the oven in small waves between 7:30 AM and noon so the crust still crackles when it reaches your table.',
+    ],
+  },
+  {
+    id: 'little-place-to-slow-down',
+    title: 'Designing a Little Place to Slow Down',
+    category: 'Slow Living',
+    date: 'September 2026',
+    readTime: '4 min read',
+    author: 'Kabir & Tara, Founders',
+    imageUrl: BRAND_ASSETS.cafeSanctuary,
+    imageAlt: 'Sunlit specialty cafe interior with lime plaster walls, forest green wood, and teak communal table',
+    excerpt:
+      'Why we chose lime-washed walls, hand-thrown terracotta cups, and a long communal teak table over cramped two-tops.',
+    pullQuote:
+      'Good coffee brings people through the door; warmth and unhurried chairs are why they stay to finish their chapter.',
+    paragraphs: [
+      'Cities move at an unforgiving clip. Too many cafés are engineered for turnover—bright harsh lighting, acoustic echo, and music loud enough to discourage conversation. We wanted ROAST THEORY to feel like a quiet verandah at golden hour.',
+      'Our walls are finished in breathable lime plaster that softens midday glare; our cups are thrown by potters whose clay carries subtle warmth in your palms; and our long central teak table invites strangers to share space comfortably—whether sketching, reading, or catching up with an old friend.',
+      'Good coffee. Better connections. That is not a slogan on a wall—it is the layout of every room we build.',
+    ],
+  },
+  {
+    id: 'water-and-extraction',
+    title: 'The Invisible 98%: Why Water Chemistry Changes Your Filter Cup',
+    category: 'Brew Craft',
+    date: 'August 2026',
+    readTime: '5 min read',
+    author: 'Rohan Kulkarni',
+    excerpt:
+      'A clear, practical primer on mineral balance, softness, and why even the finest single-estate roast tastes flat in overly hard tap water.',
+    pullQuote:
+      'Magnesium and calcium act as tiny flavor couriers—too few leaves coffee hollow, too many turns bright acidity chalky.',
+    paragraphs: [
+      'A cup of filter coffee is roughly 98.5% water. Yet when a brew tastes unexpectedly flat or harsh at home, most brewers blame the beans or grinder before questioning what came out of the kettle.',
+      'Overly hard water rich in bicarbonates neutralizes the delicate berry and citrus acids that make Indian light roasts shine. Conversely, distilled water lacks the magnesium ions needed to bind aromatic flavor compounds during extraction.',
+      'At the bar, we remineralize RO water to a balanced 75 ppm total hardness—and at home, a simple carbon pitcher filter or bottled spring water around 60–90 TDS will immediately restore sweetness and clarity to your morning pour.',
+    ],
+  },
+];

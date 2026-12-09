@@ -1,0 +1,6 @@
+{
+  "name": "MITTI & MOKA",
+  "description": "Specialty coffee, craft bakes, and good conversations. An Indian-rooted specialty café experience designed as a little place to slow down.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
